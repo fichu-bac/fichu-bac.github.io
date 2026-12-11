@@ -14,4 +14,6 @@ En bas de `index.html`, l'objet `CONFIG` contient :
 
 ## Mise en ligne
 
-Le site est publié avec GitHub Pages, depuis la branche `main`, à la racine du dépôt.
+Le site est publié avec GitHub Pages, depuis la branche `main`, à la racine du dépôt, à l'adresse https://fichu-bac.github.io/ (dépôt nommé `fichu-bac.github.io`).
+
+`robots.txt`, `sitemap.xml` et `og.jpg` (aperçu des liens partagés) servent au référencement Google.

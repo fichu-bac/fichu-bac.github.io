@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://fichu-bac.github.io/sitemap.xml
