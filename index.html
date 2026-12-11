@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fichu, fiches de révision</title>
+<meta name="claude:search" content="Site vitrine et boutique de Fichu, des fiches de révision du bac en PDF. On y découvre les matières, on feuillette un aperçu des fiches de philosophie notion par notion, on compare les tarifs et on lit une méthode du bac offerte. Site coloré et animé, violet et jaune, façon landing page de marque.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  occasion : une marque étudiante sûre d'elle, directe, jamais criarde
+   IDEA   une pile de fiches posée sur le bureau, qu'on étale pour choisir
+   PICTURE les vraies fiches Fichu en éventail, qui flottent sur un fond violet à lignes de niveau
+   COLOUR violet #5b3df5 dominant, jaune #ffd84d d'appui, encre #1d1b2e, chaque notion garde sa couleur
+   TYPE   Space Grotesk 700 pour les titres, Inter pour le texte (comme sur les fiches)
+   LAYOUT bandeaux pleine largeur ; héros texte + éventail, catalogue grille + visionneuse, empilé sous 860px */
+:root{color-scheme:light;--v:#5b3df5;--vd:#3a22c9;--vs:#efebff;--y:#ffd84d;--ys:#fff6cf;--ink:#1d1b2e;--mut:#5a5670;--line:#e4e0f2;--cor:#d9382c;--bg:#ffffff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4.4vw,50px)}
+p{margin:0}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(56px,7vw,104px) max(5vw,16px)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;font:600 16px/1 Inter,sans-serif;text-decoration:none;border:0;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible,button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(--y);outline-offset:3px}
+.by{background:var(--y);color:var(--ink);box-shadow:0 4px 0 #c9a514}
+.by:hover{box-shadow:0 6px 0 #c9a514}
+.bv{background:var(--v);color:#fff;box-shadow:0 4px 0 var(--vd)}
+.bo{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.lead{font-size:18px;color:var(--mut);max-width:60ch}
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:30;background:color-mix(in srgb,#fff 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:24px;padding:12px max(5vw,16px);max-width:1340px}
+.logo{font:700 28px/1 "Space Grotesk",sans-serif;letter-spacing:-.04em;text-decoration:none;display:flex;align-items:baseline}
+.logo i{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--y);margin-left:2px;font-style:normal;box-shadow:0 0 0 2px var(--ink) inset}
+.nav nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+.nav nav a{padding:10px 12px;border-radius:10px;text-decoration:none;font-weight:500;color:var(--mut);transition:background .2s,color .2s}
+.nav nav a:hover{background:var(--vs);color:var(--v)}
+.nav .btn{min-height:42px;padding:0 18px}
+@media(max-width:860px){.nav nav{display:none}.nav .btn{margin-left:auto}}
+</style>
+<header class="nav">
+ <div class="wrap">
+  <a class="logo" href="#top" aria-label="Fichu, accueil">fichu<i></i></a>
+  <nav aria-label="Navigation principale">
+   <a href="#matieres">Matières</a><a href="#philo">Philosophie</a><a href="#apercu">Aperçu</a><a href="#tarifs">Tarifs</a><a href="#methode">Méthode</a><a href="#faq">FAQ</a>
+  </nav>
+  <a class="btn by" href="#tarifs">Voir les tarifs</a>
+ </div>
+</header>
+
+<style>
+.hero{position:relative;background:var(--v);color:#fff;overflow:hidden;padding-top:clamp(40px,6vw,88px);padding-bottom:clamp(48px,6vw,96px)}
+.hero .bg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero .bg g{animation:drift 26s ease-in-out infinite alternate}
+.hero .bg g+g{animation-duration:34s;animation-direction:alternate-reverse}
+@keyframes drift{to{transform:translateX(-90px) translateY(14px)}}
+.hgrid{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(40px,5.6vw,68px);max-width:12ch}
+.hero .lead{color:#e4defe;margin-top:22px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.hero .bo{color:#fff}
+.proof{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:34px;font-size:14.5px;color:#e4defe}
+.proof span{display:flex;gap:8px;align-items:center}
+.proof svg{flex:none}
+.now{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);padding:7px 14px 7px 8px;border-radius:999px;font-size:14px;margin-bottom:22px}
+.now b{background:var(--y);color:var(--ink);padding:3px 10px;border-radius:999px;font-size:13px}
+.fan{position:relative;height:clamp(380px,44vw,540px)}
+.fan img{position:absolute;left:50%;top:50%;width:clamp(170px,19vw,250px);aspect-ratio:794/1123;object-fit:cover;border-radius:10px;box-shadow:0 18px 40px rgba(20,10,80,.35),0 0 0 1px rgba(0,0,0,.06);transform-origin:50% 120%;animation:deal .9s cubic-bezier(.2,.8,.2,1) both;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.fan img:nth-child(1){--r:-18deg;--x:-104%;animation-delay:.05s}
+.fan img:nth-child(2){--r:-9deg;--x:-77%;animation-delay:.15s}
+.fan img:nth-child(3){--r:0deg;--x:-50%;animation-delay:.25s}
+.fan img:nth-child(4){--r:9deg;--x:-23%;animation-delay:.35s}
+.fan img:nth-child(5){--r:18deg;--x:4%;animation-delay:.45s}
+.fan img{transform:translate(var(--x),-50%) rotate(var(--r))}
+@keyframes deal{from{transform:translate(-50%,10%) rotate(0deg);opacity:0}}
+.fan:hover img{transform:translate(calc(var(--x)*1.18),-52%) rotate(calc(var(--r)*1.2))}
+.fan img:hover{transform:translate(calc(var(--x)*1.18),-60%) rotate(calc(var(--r)*.6)) scale(1.06)!important;z-index:5}
+.fan .float{position:absolute;inset:0;animation:bob 6s ease-in-out 1s infinite}
+@keyframes bob{50%{transform:translateY(-12px)}}
+.sticker{position:absolute;right:4%;top:6%;z-index:6;width:112px;height:112px;border-radius:50%;background:var(--y);color:var(--ink);display:grid;place-items:center;text-align:center;font:700 15px/1.1 "Space Grotesk",sans-serif;transform:rotate(12deg);box-shadow:0 10px 24px rgba(20,10,80,.3);animation:pop .6s .9s cubic-bezier(.3,1.6,.5,1) both}
+.sticker b{display:block;font-size:30px}
+@keyframes pop{from{transform:rotate(12deg) scale(0)}}
+@media(max-width:860px){.hgrid{grid-template-columns:1fr}.fan{height:400px;margin-top:8px}.fan img{width:180px}.sticker{width:92px;height:92px;font-size:13px}.sticker b{font-size:24px}}
+@media(max-width:420px){.fan{height:280px}.fan img{width:136px}.sticker{right:0;top:0}}
+</style>
+<section class="hero band" id="top">
+ <svg class="bg" viewBox="0 0 1440 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true" id="lines"></svg>
+ <div class="wrap hgrid">
+  <div>
+   <div class="now"><b>Disponible</b> Philosophie : les 17 notions du bac</div>
+   <h1>Des fiches de révision qu'on a vraiment envie de lire.</h1>
+   <p class="lead">Cours rédigé, schémas, sujets tombés, introductions et plans prêts à l'emploi. Tout ce qu'il faut pour le bac, dans un format clair et coloré, en PDF.</p>
+   <div class="ctas"><a class="btn by" href="#philo">Découvrir les fiches</a><a class="btn bo" href="#apercu">Feuilleter un aperçu</a></div>
+   <div class="proof">
+    <span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffd84d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg>PDF envoyé tout de suite</span>
+    <span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffd84d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Paiement sécurisé</span>
+    <span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffd84d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>Dès 1,90 € la fiche</span>
+   </div>
+  </div>
+  <div class="fan" aria-label="Exemples de fiches Fichu">
+   <div class="float">
+    <img src="img/art-1.webp" alt="Fiche L'art, page 1" width="600" height="849">
+    <img src="img/bonheur-1.webp" alt="Fiche Le bonheur, page 1" width="600" height="849">
+    <img src="img/liberte-1.webp" alt="Fiche La liberté, page 1" width="600" height="849">
+    <img src="img/science-1.webp" alt="Fiche La science, page 1" width="600" height="849">
+    <img src="img/etat-1.webp" alt="Fiche L'État, page 1" width="600" height="849">
+   </div>
+   <div class="sticker"><span><b>4</b>pages par notion</span></div>
+  </div>
+ </div>
+</section>
+
+<style>
+.marq{background:var(--y);overflow:hidden;border-block:2px solid var(--ink)}
+.marq div{display:flex;gap:0;width:max-content;animation:slide 60s linear infinite}
+.marq span{font:700 22px/1 "Space Grotesk",sans-serif;padding:18px 22px;white-space:nowrap;display:flex;align-items:center;gap:22px}
+.marq span::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--ink)}
+@keyframes slide{to{transform:translateX(-50%)}}
+.marq:hover div{animation-play-state:paused}
+</style>
+<div class="marq" aria-hidden="true"><div id="marq"></div></div>
+
+<style>
+.mgrid{display:grid;grid-template-columns:1.35fr repeat(3,minmax(0,1fr));gap:18px;margin-top:40px}
+.mat{position:relative;border-radius:22px;padding:24px;min-height:250px;display:flex;flex-direction:column;overflow:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.mat:hover{transform:translateY(-6px) rotate(-.6deg)}
+.mat h3{font-size:28px;margin-top:auto}
+.mat p{margin-top:8px;font-size:15px}
+.mat .tag{align-self:flex-start;font-size:13px;font-weight:600;padding:5px 12px;border-radius:999px}
+.mat.on{background:var(--v);color:#fff;text-decoration:none;box-shadow:0 20px 40px -18px rgba(58,34,201,.6)}
+.mat.on .tag{background:var(--y);color:var(--ink)}
+.mat.on p{color:#e4defe}
+.mat.on .go{display:flex;align-items:center;gap:8px;margin-top:18px;font-weight:600}
+.mat.on .go svg{transition:transform .3s}
+.mat.on:hover .go svg{transform:translateX(6px)}
+.mat.on .deco{position:absolute;right:-30px;top:-20px;width:180px;opacity:.9;transform:rotate(14deg);border-radius:8px;box-shadow:0 10px 30px rgba(0,0,0,.25);transition:transform .5s}
+.mat.on:hover .deco{transform:rotate(8deg) translateY(8px)}
+.mat.off{background:repeating-linear-gradient(-45deg,#f6f4fc 0 12px,#fff 12px 24px);border:2px dashed #cfc8ea;color:var(--mut)}
+.mat.off .tag{background:#fff;border:1px solid var(--line)}
+.mat.off h3{color:var(--ink)}
+@media(max-width:980px){.mgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.mat.on{grid-column:1/-1}}
+@media(max-width:520px){.mgrid{grid-template-columns:1fr}.mat{min-height:150px}.mat.on{min-height:230px}.mat.on .deco{width:120px;right:-14px;top:-6px}.mat.on p{max-width:calc(100% - 96px)}}
+</style>
+<section class="band" id="matieres">
+ <div class="wrap">
+  <div class="rv"><h2>Une matière après l'autre, toujours avec le même soin.</h2>
+  <p class="lead" style="margin-top:16px">On commence par la philosophie, l'épreuve qui ouvre le bac. Les autres matières suivent, au même format : clair, complet, et agréable à relire.</p></div>
+  <div class="mgrid">
+   <a class="mat on rv" href="#philo">
+    <img class="deco" src="img/justice-1.webp" alt="" width="600" height="849">
+    <span class="tag">Disponible</span>
+    <h3>Philosophie</h3>
+    <p>17 fiches, 68 pages. Voie générale et voie technologique.</p>
+    <span class="go">Voir les 17 notions <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 12h15m-6-6l6 6-6 6"/></svg></span>
+   </a>
+   <div class="mat off rv"><span class="tag">Prochainement</span><h3>Français</h3><p>Œuvres au programme, commentaire et dissertation.</p></div>
+   <div class="mat off rv"><span class="tag">Prochainement</span><h3>Histoire-géo</h3><p>Chapitres, dates clés, croquis.</p></div>
+   <div class="mat off rv"><span class="tag">Prochainement</span><h3>SES</h3><p>Notions, mécanismes, sujets types.</p></div>
+  </div>
+ </div>
+</section>
+
+<style>
+#philo{background:var(--vs)}
+.phead{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:flex-end;justify-content:space-between}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.filters button{font:500 15px/1 Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid #d2cbef;background:#fff;color:var(--ink);cursor:pointer;transition:all .2s}
+.filters button:hover{border-color:var(--v)}
+.filters button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.cat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;margin-top:24px;align-items:start}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.nt{position:relative;text-align:left;border:0;cursor:pointer;background:#fff;border-radius:16px;padding:16px 14px 14px;min-height:108px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;font:inherit;color:var(--ink);box-shadow:0 1px 0 #ddd6f5;overflow:hidden;transition:transform .25s,box-shadow .25s,opacity .3s}
+.nt::before{content:"";position:absolute;inset:0;background:var(--c);transform:translateY(calc(100% - 6px));transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.nt>*{position:relative}
+.nt b{font:700 19px/1.1 "Space Grotesk",sans-serif}
+.nt small{font-size:13px;color:var(--mut);transition:color .3s}
+.nt:hover{transform:translateY(-3px);box-shadow:0 12px 24px -14px rgba(29,27,46,.4)}
+.nt:hover::before,.nt[aria-pressed=true]::before{transform:none}
+.nt:hover,.nt[aria-pressed=true]{color:#fff}
+.nt:hover small,.nt[aria-pressed=true] small{color:rgba(255,255,255,.85)}
+.nt .row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px}
+.nt .t{font-size:11.5px;font-weight:700;background:var(--y);color:var(--ink);padding:2px 8px;border-radius:999px}
+.nt.hide{display:none}
+.view{position:sticky;top:88px;background:#fff;border-radius:24px;padding:22px;box-shadow:0 30px 60px -30px rgba(58,34,201,.35);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.78fr);gap:20px;border-top:8px solid var(--c);transition:border-color .4s}
+.view .p1{border-radius:10px;box-shadow:0 0 0 1px var(--line),0 12px 28px -12px rgba(0,0,0,.25);aspect-ratio:794/1123;width:100%;object-fit:cover}
+.swap{animation:swap .5s cubic-bezier(.2,.8,.2,1)}
+@keyframes swap{from{opacity:0;transform:translateY(14px) scale(.98)}}
+.vside{display:flex;flex-direction:column;gap:14px}
+.vside h3{font-size:30px}
+.vside .fam{font-size:14px;color:var(--mut)}
+.locked{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.locked figure{margin:0;position:relative;border-radius:6px;overflow:hidden;box-shadow:0 0 0 1px var(--line)}
+.locked img{filter:blur(2.4px);transform:scale(1.04)}
+.locked figcaption{position:absolute;inset:auto 0 0;background:rgba(29,27,46,.82);color:#fff;font-size:11.5px;padding:4px 6px;text-align:center}
+.inc{list-style:none;padding:0;margin:0;display:grid;gap:7px;font-size:14.5px}
+.inc li{display:flex;gap:8px}
+.inc li::before{content:"";flex:none;width:18px;height:18px;margin-top:2px;border-radius:50%;background:var(--c) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12l4 4 8-8'/%3E%3C/svg%3E") center/12px no-repeat}
+.price{display:flex;align-items:baseline;gap:10px;margin-top:auto}
+.price b{font:700 34px/1 "Space Grotesk",sans-serif;white-space:nowrap}
+.price span{color:var(--mut);font-size:14px}
+.vside .btn{justify-content:center}
+.upsell{font-size:14px;color:var(--mut)}
+.upsell a{color:var(--v);font-weight:600}
+@media(max-width:1060px){.view{grid-template-columns:1fr}.view .p1{max-width:340px}}
+@media(max-width:860px){.cat{grid-template-columns:1fr}.view{position:static}}
+</style>
+<section class="band" id="philo">
+ <div class="wrap">
+  <div class="phead rv">
+   <div><h2>Philosophie : les 17 notions du programme.</h2>
+   <p class="lead" style="margin-top:14px">Choisis une notion pour voir sa première page. Chaque fiche fait 4 pages et garde sa propre couleur, pour s'y retrouver en un regard.</p></div>
+  </div>
+  <div class="filters" id="filters" role="group" aria-label="Filtrer les notions"></div>
+  <div class="cat">
+   <div class="tiles" id="tiles"></div>
+   <div class="view" id="view" aria-live="polite">
+    <img class="p1" id="vimg" src="img/liberte-1.webp" alt="La liberté, page 1" width="600" height="849">
+    <div class="vside">
+     <div><h3 id="vtitle">La liberté</h3><p class="fam" id="vfam">Morale et politique · voie générale et techno</p></div>
+     <div class="locked" id="vlock"></div>
+     <ul class="inc">
+      <li>L'essentiel en une page : définitions, grand débat, auteurs</li>
+      <li>Le cours rédigé sur 2 pages, avec une carte mentale</li>
+      <li>Les sujets tombés, une intro rédigée et un plan détaillé</li>
+     </ul>
+     <div class="price"><b>1,90 €</b><span>la fiche, en PDF</span></div>
+     <a class="btn bv" id="vbuy" data-buy="fiche-liberte" href="#">Acheter cette fiche</a>
+     <p class="upsell">Ou les 17 fiches pour 9,90 €, <a href="#tarifs">voir le pack complet</a>.</p>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<style>
+.pages{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin-top:44px}
+.pg{margin:0}
+.pg .sheet{position:relative;border-radius:10px;overflow:hidden;aspect-ratio:794/1123;box-shadow:0 0 0 1px var(--line),0 24px 40px -24px rgba(29,27,46,.45);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.pg:hover .sheet{transform:translateY(-10px) rotate(-1.2deg)}
+.pg .sheet img{width:100%;height:100%;object-fit:cover}
+.pg .veil{position:absolute;inset:0;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);mask-image:linear-gradient(to bottom,transparent 0 34%,#000 58%);-webkit-mask-image:linear-gradient(to bottom,transparent 0 34%,#000 58%)}
+.pg .veil.all{mask-image:none;-webkit-mask-image:none}
+.pg figcaption{margin-top:18px}
+.pg .n{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--y);font:700 16px/1 "Space Grotesk",sans-serif;margin-bottom:10px}
+.pg h3{font-size:22px}
+.pg p{font-size:15px;color:var(--mut);margin-top:6px}
+@media(max-width:980px){.pages{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:460px){.pages{grid-template-columns:1fr}.pg .sheet{max-width:320px}}
+</style>
+<section class="band" id="apercu">
+ <div class="wrap">
+  <div class="rv"><h2>Ce que tu trouves dans chaque fiche.</h2>
+  <p class="lead" style="margin-top:14px">Quatre pages qui vont du plus simple au plus complet. Voici la fiche « La liberté », page par page.</p></div>
+  <div class="pages">
+   <figure class="pg rv"><div class="sheet"><img src="img/liberte-1.webp" alt="La liberté, page 1 : l'essentiel" width="600" height="849" loading="lazy"></div>
+    <figcaption><span class="n">1</span><h3>L'essentiel en un coup d'œil</h3><p>Définitions, la distinction clé, le grand débat entre auteurs et la façon de s'en sortir par le haut.</p></figcaption></figure>
+   <figure class="pg rv"><div class="sheet"><img src="img/liberte-2.webp" alt="La liberté, page 2 : le cours" width="360" height="509" loading="lazy"><div class="veil"></div></div>
+    <figcaption><span class="n">2</span><h3>Le cours, rédigé</h3><p>Un vrai cours, en paragraphes, avec des exemples et des définitions à apprendre.</p></figcaption></figure>
+   <figure class="pg rv"><div class="sheet"><img src="img/liberte-3.webp" alt="La liberté, page 3 : la suite du cours" width="360" height="509" loading="lazy"><div class="veil"></div></div>
+    <figcaption><span class="n">3</span><h3>La suite et la carte mentale</h3><p>Les grands auteurs, ce qu'il faut retenir, et tout le cours résumé en une carte.</p></figcaption></figure>
+   <figure class="pg rv"><div class="sheet"><img src="img/liberte-4.webp" alt="La liberté, page 4 : s'entraîner" width="360" height="509" loading="lazy"><div class="veil all"></div></div>
+    <figcaption><span class="n">4</span><h3>Prêt pour le bac</h3><p>Sujets déjà tombés, analyse d'un sujet, introduction rédigée, plan détaillé, citations et pièges.</p></figcaption></figure>
+  </div>
+ </div>
+</section>
+
+<style>
+#tarifs{background:var(--ink);color:#fff;position:relative;overflow:hidden}
+#tarifs .lead{color:#bdb8d6}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:44px;align-items:stretch}
+.plan{background:#2a2740;border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:16px;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.plan:hover{transform:translateY(-8px)}
+.plan h3{font-size:24px}
+.plan .amt{font:700 52px/1 "Space Grotesk",sans-serif;white-space:nowrap}
+.plan .amt small{font:500 16px Inter,sans-serif;color:#bdb8d6;margin-left:6px}
+.plan ul{list-style:none;padding:0;margin:0;display:grid;gap:9px;color:#dcd8ee;font-size:15px}
+.plan li{display:flex;gap:10px}
+.plan li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--y);margin-top:8px}
+.plan .btn{margin-top:auto;justify-content:center}
+.plan.best{background:var(--v);position:relative;transform:translateY(-14px)}
+.plan.best:hover{transform:translateY(-22px)}
+.plan.best .flag{position:absolute;top:-14px;left:28px;background:var(--y);color:var(--ink);font-weight:700;font-size:14px;padding:6px 14px;border-radius:999px}
+.plan.best .was{color:#e4defe;font-size:15px}
+.plan.best .was s{opacity:.8}
+.plan label{font-size:14px;color:#bdb8d6}
+.plan select{width:100%;font:500 16px Inter,sans-serif;min-height:48px;padding:0 14px;border-radius:12px;border:1.5px solid #4a4566;background:#1d1b2e;color:#fff;margin-top:6px}
+.reassure{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:48px;padding-top:32px;border-top:1px solid #3a3654}
+.reassure div{display:flex;gap:14px;align-items:flex-start}
+.reassure svg{flex:none}
+.reassure b{display:block;font-size:16px}
+.reassure span{color:#bdb8d6;font-size:14.5px}
+@media(max-width:900px){.plans,.reassure{grid-template-columns:1fr}.plan.best{transform:none;order:-1}.plan.best:hover{transform:translateY(-6px)}}
+</style>
+<section class="band" id="tarifs">
+ <div class="wrap">
+  <div class="rv"><h2>Des prix pensés pour un budget de lycéen.</h2>
+  <p class="lead" style="margin-top:14px">Un seul paiement, pas d'abonnement. Tu reçois tes PDF par e-mail juste après l'achat, et ils sont à toi.</p></div>
+  <div class="plans">
+   <div class="plan rv">
+    <h3>À l'unité</h3>
+    <div class="amt">1,90 €<small>la fiche</small></div>
+    <ul><li>Une notion au choix</li><li>4 pages : l'essentiel, le cours, le bac</li><li>Idéal pour combler un trou</li></ul>
+    <a class="btn bo" href="#philo">Choisir une notion</a>
+   </div>
+   <div class="plan best rv">
+    <span class="flag">Le meilleur prix par fiche</span>
+    <h3>Le pack complet</h3>
+    <div class="amt">9,90 €<small>les 17 fiches</small></div>
+    <p class="was">Soit 0,58 € la fiche, au lieu de <s>32,30 €</s> à l'unité.</p>
+    <ul><li>Les 17 notions, 68 pages</li><li>Voie générale et voie techno</li><li>Toute l'année de terminale couverte</li></ul>
+    <a class="btn by" data-buy="complet" href="#">Prendre le pack complet</a>
+   </div>
+   <div class="plan rv">
+    <h3>Pack thème</h3>
+    <div class="amt">4,90 €<small>le pack</small></div>
+    <div><label for="pack">Choisis ton pack</label>
+    <select id="pack"></select></div>
+    <ul id="packlist"></ul>
+    <a class="btn bo" data-buy="pack" href="#">Prendre ce pack</a>
+   </div>
+  </div>
+  <div class="reassure">
+   <div><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#ffd84d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><p><b>Paiement sécurisé</b><span>Par carte ou PayPal, via Payhip et Stripe. Nous ne voyons jamais tes données bancaires.</span></p></div>
+   <div><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#ffd84d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/></svg><p><b>Reçu tout de suite</b><span>Le lien de téléchargement arrive par e-mail en quelques secondes.</span></p></div>
+   <div><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#ffd84d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg><p><b>Partout avec toi</b><span>Sur téléphone, tablette ou ordinateur, et à imprimer en A4.</span></p></div>
+  </div>
+ </div>
+</section>
+
+<style>
+#methode{background:var(--ys)}
+.mlay{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px);align-items:start}
+.mlay .intro{position:sticky;top:100px}
+.mlay .intro p{margin-top:16px}
+.acc{display:grid;gap:12px}
+.acc details{background:#fff;border-radius:18px;box-shadow:0 1px 0 #eadfa6;overflow:hidden}
+.acc summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:16px;padding:20px 22px;min-height:44px}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary h3{font-size:21px;flex:1}
+.acc summary .k{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--v);color:#fff}
+.acc summary .pl{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid var(--ink);position:relative;transition:transform .3s,background .3s}
+.acc summary .pl::before,.acc summary .pl::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:2px;background:var(--ink);transform:translate(-50%,-50%)}
+.acc summary .pl::after{transform:translate(-50%,-50%) rotate(90deg);transition:transform .3s}
+.acc details[open] .pl{background:var(--y)}
+.acc details[open] .pl::after{transform:translate(-50%,-50%) rotate(0)}
+.acc .body{padding:0 22px 22px 78px;color:#3b3852}
+.acc details[open] .body{animation:open .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes open{from{opacity:0;transform:translateY(-8px)}}
+.acc .body p+p,.acc .body p+ol,.acc .body ol+p{margin-top:10px}
+.acc ol{margin:0;padding-left:20px;display:grid;gap:6px}
+.acc .ex{margin-top:12px;background:var(--vs);border-radius:12px;padding:12px 14px;font-size:15px}
+.bar{display:flex;height:40px;border-radius:10px;overflow:hidden;margin-top:12px;font-size:13px;font-weight:600}
+.bar span{display:flex;align-items:center;padding:0 10px;white-space:nowrap}
+@media(max-width:860px){.mlay{grid-template-columns:1fr}.mlay .intro{position:static}.acc .body{padding-left:22px}}
+</style>
+<section class="band" id="methode">
+ <div class="wrap mlay">
+  <div class="intro rv">
+   <h2>La méthode du bac, offerte.</h2>
+   <p class="lead">Les fiches donnent le contenu. La méthode, elle, fait la différence le jour J. La voici, gratuitement, pour la dissertation comme pour l'explication de texte.</p>
+  </div>
+  <div class="acc rv" id="acc">
+   <details open><summary><span class="k"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></span><h3>Analyser le sujet</h3><span class="pl"></span></summary>
+    <div class="body"><p>Les 15 premières minutes décident de la note. Ne commence jamais à écrire avant d'avoir compris la question.</p>
+    <ol><li>Définis chaque mot important, y compris les petits : « peut-on », « faut-il », « tout ».</li><li>Cherche le paradoxe : pourquoi la question se pose-t-elle vraiment ? Qu'est-ce qui rend la réponse évidente, puis douteuse ?</li><li>Formule le problème en une phrase : c'est ta problématique.</li></ol>
+    <p class="ex">« Peut-on être heureux quand les autres ne le sont pas ? » : « peut-on » vise à la fois la possibilité (est-ce faisable ?) et le droit (est-ce moralement acceptable ?).</p></div></details>
+   <details><summary><span class="k"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M4 12h10M4 18h13"/></svg></span><h3>Écrire l'introduction</h3><span class="pl"></span></summary>
+    <div class="body"><p>Une bonne introduction tient en une quinzaine de lignes et suit toujours le même chemin :</p>
+    <ol><li>Une accroche concrète : un exemple, une situation, une phrase entendue. Jamais « depuis la nuit des temps ».</li><li>Les définitions des termes du sujet.</li><li>Le problème : deux réponses possibles qui s'opposent.</li><li>La problématique, sous forme de question.</li><li>L'annonce du plan, en une ou deux phrases.</li></ol></div></details>
+   <details><summary><span class="k"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 20V10m7 10V4m7 16v-7"/></svg></span><h3>Construire un plan qui avance</h3><span class="pl"></span></summary>
+    <div class="body"><p>Le correcteur ne veut pas « oui, non, peut-être ». Il veut un raisonnement qui progresse : chaque partie répond aux limites de la précédente.</p>
+    <ol><li>Trois parties, chacune avec une idée directrice claire.</li><li>Dans chaque partie : un argument, un exemple précis, un auteur bien utilisé.</li><li>Une transition qui montre ce que la partie n'a pas réglé.</li></ol>
+    <p class="ex">Chaque fiche Fichu donne un plan détaillé de ce type, page 4.</p></div></details>
+   <details><summary><span class="k"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h5"/></svg></span><h3>Réussir l'explication de texte</h3><span class="pl"></span></summary>
+    <div class="body"><ol><li>Lis le texte trois fois, crayon en main. Trouve sa thèse et le problème auquel il répond.</li><li>Découpe-le en mouvements : où l'auteur change-t-il d'étape ?</li><li>Explique au fil du texte : définis les termes, montre comment l'argument avance, donne des exemples. Paraphraser ne suffit jamais.</li><li>Termine par l'intérêt du texte : ce qu'il apporte, et ce qu'on pourrait lui objecter.</li></ol></div></details>
+   <details><summary><span class="k"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg></span><h3>Gérer les 4 heures</h3><span class="pl"></span></summary>
+    <div class="body"><p>Un exemple de répartition qui marche :</p>
+    <div class="bar" role="img" aria-label="Répartition : 1 heure de brouillon, 2 heures 40 de rédaction, 20 minutes de relecture"><span style="flex:60;background:var(--v);color:#fff">Brouillon 1 h</span><span style="flex:160;background:var(--y)">Rédaction 2 h 40</span><span style="flex:20;background:var(--ink);color:#fff">20 min</span></div>
+    <p>Au brouillon, écris l'introduction et le plan détaillé, jamais toute la copie. Garde les 20 dernières minutes pour relire : depuis la session 2027, une copie dont la maîtrise de la langue est défaillante ne peut pas obtenir la moyenne.</p></div></details>
+  </div>
+ </div>
+</section>
+
+<style>
+.flay{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;padding:20px 0;display:flex;justify-content:space-between;gap:16px;font:600 18px/1.35 Inter,sans-serif;min-height:44px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";flex:none;width:12px;height:12px;margin-top:6px;border-right:2.5px solid var(--v);border-bottom:2.5px solid var(--v);transform:rotate(45deg);transition:transform .3s}
+.faq details[open] summary::after{transform:rotate(-135deg)}
+.faq details p{padding:0 0 20px;color:var(--mut);max-width:62ch}
+.faq details[open] p{animation:open .4s ease}
+@media(max-width:860px){.flay{grid-template-columns:1fr}}
+</style>
+<section class="band" id="faq">
+ <div class="wrap flay">
+  <div class="rv"><h2>Les questions qu'on nous pose.</h2><p class="lead" style="margin-top:16px">Une autre question ? Écris-nous, on répond vite.</p><p id="contact" style="margin-top:14px"></p></div>
+  <div class="faq rv">
+   <details><summary>Comment je reçois mes fiches ?</summary><p>Juste après le paiement, tu reçois un e-mail avec un lien pour télécharger tes PDF. Le lien est aussi affiché sur la page de confirmation.</p></details>
+   <details><summary>Je suis en voie technologique, c'est pour moi ?</summary><p>Oui. Ton programme compte 7 notions : l'art, la justice, la liberté, la nature, la religion, la technique et la vérité. Elles sont réunies dans le pack « Voie techno ».</p></details>
+   <details><summary>Les fiches suivent-elles le programme ?</summary><p>Elles couvrent les 17 notions du programme de philosophie de terminale, avec les sujets tombés au bac jusqu'en 2026.</p></details>
+   <details><summary>Je peux les lire sur mon téléphone ?</summary><p>Oui. Les PDF s'ouvrent sur téléphone, tablette et ordinateur, et s'impriment très bien en A4.</p></details>
+   <details><summary>Le paiement est-il sécurisé ?</summary><p>Le paiement passe par Payhip, avec Stripe ou PayPal. Fichu ne voit et ne stocke jamais tes données bancaires.</p></details>
+   <details><summary>Et si j'ai un problème avec mon fichier ?</summary><p>Écris-nous et on règle ça. Comme pour tout contenu téléchargeable, l'accès immédiat au PDF, que tu acceptes au moment de payer, met fin au droit de rétractation.</p></details>
+   <details><summary>Qui fait les fiches ?</summary><p>Fichu est un projet indépendant, lancé par un étudiant. Chaque fiche est construite à partir du programme officiel, des annales du bac et des attentes des correcteurs.</p></details>
+   <details><summary>D'autres matières vont arriver ?</summary><p>Oui. La philosophie est la première. Les prochaines matières sortiront au même format.</p></details>
+  </div>
+ </div>
+</section>
+
+<style>
+.end{background:var(--v);color:#fff;position:relative;overflow:hidden;text-align:left}
+.end .wrap{position:relative;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:28px}
+.end h2{font-size:clamp(40px,6vw,72px)}
+.end p{color:#e4defe;margin-top:12px;font-size:18px}
+.end .bg{position:absolute;inset:0;width:100%;height:100%}
+footer{background:var(--ink);color:#bdb8d6;padding:44px max(5vw,16px) 36px;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:24px 48px;align-items:flex-start;justify-content:space-between}
+footer .logo{color:#fff}
+footer nav{display:flex;flex-wrap:wrap;gap:8px 22px}
+footer a{text-decoration:none}
+footer a:hover{color:#fff}
+.toast{position:fixed;left:50%;bottom:24px;z-index:50;opacity:0;visibility:hidden;transform:translate(-50%,calc(100% + 40px));background:var(--ink);color:#fff;padding:14px 20px;border-radius:14px;box-shadow:0 18px 40px rgba(0,0,0,.3);max-width:min(92vw,460px);font-size:15px;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .3s,visibility .45s}
+.toast.on{transform:translate(-50%,0);opacity:1;visibility:visible}
+.toast b{color:var(--y)}
+</style>
+<section class="end band">
+ <svg class="bg" viewBox="0 0 1440 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true" id="lines2"></svg>
+ <div class="wrap rv">
+  <div><h2>Le bac ? Pas encore fichu.</h2><p>Les 17 fiches de philo, 68 pages, pour 9,90 €.</p></div>
+  <a class="btn by" data-buy="complet" href="#">Prendre le pack complet</a>
+ </div>
+</section>
+<footer>
+ <div class="wrap">
+  <div><a class="logo" href="#top">fichu<i></i></a><p style="margin-top:10px">Des fiches bien fichues.</p></div>
+  <nav aria-label="Pied de page"><a href="#matieres">Matières</a><a href="#philo">Philosophie</a><a href="#tarifs">Tarifs</a><a href="#methode">Méthode</a><a href="#faq">FAQ</a></nav>
+  <p>© 2026 Fichu, projet indépendant.</p>
+ </div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+/* À remplir : liens Payhip de chaque produit, e-mail et compte TikTok. Laisser vide tant que la boutique n'est pas ouverte. */
+const CONFIG={links:{complet:"","pack-existence":"","pack-culture":"","pack-morale":"","pack-connaissance":"","pack-techno":""},email:"",tiktok:""};
+
+document.documentElement.classList.add("js");
+const N=[["liberte","La liberté","#5b3df5","morale",1],["justice","La justice","#0369a1","morale",1],["verite","La vérité","#3f6212","connaissance",1],["technique","La technique","#57534e","culture",1],["art","L'art","#c2410c","culture",1],["nature","La nature","#15803d","connaissance",1],["religion","La religion","#854d0e","culture",1],["bonheur","Le bonheur","#be185d","existence",0],["conscience","La conscience","#e11d48","existence",0],["devoir","Le devoir","#1d4ed8","morale",0],["etat","L'État","#1e3a8a","morale",0],["inconscient","L'inconscient","#881337","existence",0],["langage","Le langage","#b45309","culture",0],["raison","La raison","#047857","connaissance",0],["science","La science","#0f766e","connaissance",0],["temps","Le temps","#a21caf","existence",0],["travail","Le travail","#7c2d12","culture",0]];
+const FAM={existence:"L'existence humaine",culture:"La culture",morale:"Morale et politique",connaissance:"La connaissance"};
+const $=s=>document.querySelector(s);
+
+/* fond : lignes de niveau ondulées */
+function lines(svg,w,h,n){
+  const g=(y0,amp,ph,col)=>{let d="";for(let i=0;i<n;i++){const y=y0+i*14;d+=`<path d="M-120 ${y} C ${w*.2} ${y-amp+i*2}, ${w*.4} ${y+amp}, ${w*.6} ${y+ph} S ${w*.95} ${y-amp}, ${w+160} ${y+amp*.4}"/>`}return `<g fill="none" stroke="${col}" stroke-width="1.1">${d}</g>`};
+  svg.innerHTML=g(h*.08,70,-30,"rgba(255,255,255,.13)")+g(h*.58,90,40,"rgba(255,216,77,.16)");
+}
+lines($("#lines"),1440,760,14);lines($("#lines2"),1440,400,9);
+
+/* bandeau défilant */
+const mq=N.map(n=>`<span>${n[1]}</span>`).join("");$("#marq").innerHTML=mq+mq;
+
+/* catalogue */
+const filt=[["all","Toutes"],...Object.entries(FAM),["techno","Voie techno"]];
+$("#filters").innerHTML=filt.map(([k,l],i)=>`<button type="button" data-f="${k}" aria-pressed="${i==0}">${l}</button>`).join("");
+$("#tiles").innerHTML=N.map(([s,t,c,f,te])=>`<button type="button" class="nt" data-s="${s}" style="--c:${c}" aria-pressed="${s=="liberte"}"><b>${t}</b><span class="row"><small>${FAM[f]}</small>${te?'<span class="t">Techno</span>':""}</span></button>`).join("");
+const view=$("#view");
+function show(s,anim){
+  const n=N.find(x=>x[0]==s);if(!n)return;
+  view.style.setProperty("--c",n[2]);
+  document.querySelectorAll(".nt").forEach(b=>b.setAttribute("aria-pressed",b.dataset.s==s));
+  const img=$("#vimg");img.src=`img/${s}-1.webp`;img.alt=`${n[1]}, page 1`;
+  $("#vtitle").textContent=n[1];
+  $("#vfam").textContent=FAM[n[3]]+(n[4]?" · voie générale et techno":" · voie générale");
+  $("#vlock").innerHTML=[2,3,4].map(i=>`<figure><img src="img/${s}-${i}.webp" alt="" width="360" height="509" loading="lazy"><figcaption>Page ${i}</figcaption></figure>`).join("");
+  const b=$("#vbuy");b.dataset.buy="fiche-"+s;wire(b);
+  if(anim){view.classList.remove("swap");void view.offsetWidth;view.classList.add("swap")}
+}
+$("#tiles").addEventListener("click",e=>{const b=e.target.closest(".nt");if(!b)return;show(b.dataset.s,true);if(innerWidth<860)view.scrollIntoView({behavior:"smooth",block:"start"})});
+$("#filters").addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;const f=b.dataset.f;
+  document.querySelectorAll("#filters button").forEach(x=>x.setAttribute("aria-pressed",x==b));
+  document.querySelectorAll(".nt").forEach((t,i)=>{const n=N[i];const ok=f=="all"||(f=="techno"?n[4]:n[3]==f);t.classList.toggle("hide",!ok)});
+});
+
+/* packs */
+const PK=[["pack-existence","L'existence humaine",N.filter(n=>n[3]=="existence")],["pack-culture","La culture",N.filter(n=>n[3]=="culture")],["pack-morale","Morale et politique",N.filter(n=>n[3]=="morale")],["pack-connaissance","La connaissance",N.filter(n=>n[3]=="connaissance")],["pack-techno","Voie techno",N.filter(n=>n[4])]];
+const sel=$("#pack");sel.innerHTML=PK.map(([id,l,ns])=>`<option value="${id}">${l} (${ns.length} fiches)</option>`).join("");
+const packBtn=document.querySelector('[data-buy="pack"]');
+function pk(){const p=PK.find(x=>x[0]==sel.value);$("#packlist").innerHTML=p[2].map(n=>`<li>${n[1]}</li>`).join("");packBtn.dataset.product=p[0];wire(packBtn)}
+sel.addEventListener("change",pk);
+
+/* achat : lien Payhip s'il existe, sinon message honnête */
+const toast=$("#toast");let tt;
+function say(h){toast.innerHTML=h;toast.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove("on"),4200)}
+function wire(a){
+  const id=a.dataset.buy=="pack"?a.dataset.product:a.dataset.buy;const url=CONFIG.links[id];
+  if(url){a.href=url;a.target="_blank";a.rel="noopener"}else{a.href="#";a.removeAttribute("target")}
+}
+document.addEventListener("click",e=>{const a=e.target.closest("[data-buy]");if(!a||a.getAttribute("href")!="#")return;e.preventDefault();say("<b>La boutique ouvre très bientôt.</b> Les fiches seront disponibles ici dès l'ouverture.")});
+document.querySelectorAll("[data-buy]").forEach(wire);
+pk();show("liberte",false);
+
+/* contact */
+const ct=$("#contact");const bits=[];
+if(CONFIG.email)bits.push(`E-mail : <a href="mailto:${CONFIG.email}">${CONFIG.email}</a>`);
+if(CONFIG.tiktok)bits.push(`TikTok : <a href="https://www.tiktok.com/@${CONFIG.tiktok}">@${CONFIG.tiktok}</a>`);
+ct.innerHTML=bits.join("<br>");
+
+/* apparition au défilement */
+const rvs=document.querySelectorAll(".rv");
+if("IntersectionObserver" in window){
+  const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){const el=en.target;const sib=[...el.parentElement.children].filter(x=>x.classList.contains("rv"));el.style.transitionDelay=Math.min(sib.indexOf(el),4)*90+"ms";el.classList.add("in");io.unobserve(el)}}),{threshold:.12,rootMargin:"0px 0px -40px 0px"});
+  rvs.forEach(el=>io.observe(el));
+  setTimeout(()=>rvs.forEach(el=>el.classList.add("in")),4000);
+}else rvs.forEach(el=>el.classList.add("in"));
+}
+</script>
+</body>
+</html>
